@@ -1,7 +1,8 @@
 import pytest
 from selenium import webdriver
+
 from pages.login_page import LoginPage
-from tests.test_registration import VALID_EMAIL, VALID_PASSWORD
+from tests.test_login import VALID_EMAIL, VALID_PASSWORD
 
 
 @pytest.fixture
@@ -9,7 +10,7 @@ def driver():
     driver = webdriver.Chrome()
     driver.implicitly_wait(20)
     driver.maximize_window()
-    driver.get("https://telranedu.web.app")
+    driver.get("https://telranedu.pages.dev")
 
     yield driver
 

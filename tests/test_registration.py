@@ -44,4 +44,3 @@ def test_registration_existed_user(driver):
 
     assert registration_page.get_alert_text() == "User already exist"
     registration_page.accept_alert()
-

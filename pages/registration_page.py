@@ -8,26 +8,22 @@ from pages.base_page import BasePage
 
 class RegistrationPage(BasePage):
     REGISTRATION_LINK = (By.CSS_SELECTOR, "a[href='/login']")
-    EMAIL_INPUT = (By.CSS_SELECTOR,"input[name='email']")
-    PASSWORD_INPUT = (By.CSS_SELECTOR,"input[name='password']")
-    BUTTON_REGISTRATION = (By.CSS_SELECTOR,"button[name='registration']")
-    SIGN_OUT_BUTTON = (By.XPATH,"//*[text()='Sign Out']")
-
+    EMAIL_INPUT = (By.CSS_SELECTOR, "input[name='email']")
+    PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password']")
+    BUTTON_REGISTRATION = (By.CSS_SELECTOR, "button[name='registration']")
+    SIGN_OUT_BUTTON = (By.XPATH, "//*[text()='Sign Out']")
 
     def open_registration_page(self):
-        self.click(*self.REGISTRATION_LINK)
+        self.click(self.REGISTRATION_LINK)
 
-    def fill_email_field(self,email):
-        self.fill(*self.EMAIL_INPUT,email)
+    def fill_email_field(self, email):
+        self.fill(self.EMAIL_INPUT, email)
 
-    def fill_password_field(self,password):
-        self.fill(*self.PASSWORD_INPUT,password)
+    def fill_password_field(self, password):
+        self.fill(self.PASSWORD_INPUT, password)
 
     def click_on_registration_button(self):
-        self.click(*self.BUTTON_REGISTRATION)
-
-    #def is_sign_out_displayed(self):
-       #return self.driver.find_element(*self.SIGN_OUT_BUTTON).is_displayed()
+        self.click(self.BUTTON_REGISTRATION)
 
     def is_sign_out_displayed(self):
         try:
@@ -36,4 +32,3 @@ class RegistrationPage(BasePage):
             return True
         except TimeoutException:
             return False
-

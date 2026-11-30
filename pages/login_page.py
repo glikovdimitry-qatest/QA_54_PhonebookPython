@@ -1,24 +1,22 @@
+import logging
 from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-
 from pages.base_page import BasePage
-
+logger = logging.getLogger(__name__)
 
 class LoginPage(BasePage):
     LOGIN_LINK = (By.CSS_SELECTOR, "a[href='/login']")
-    EMAIL_INPUT = (By.CSS_SELECTOR, "input[name='email']")
-    PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password']")
-    BUTTON_LOGIN = (By.CSS_SELECTOR, "button[name='login']")
+    EMAIL_INPUT = (By.CSS_SELECTOR,"input[name='email']")
+    PASSWORD_INPUT = (By.CSS_SELECTOR,"input[name='password']")
+    BUTTON_LOGIN = (By.CSS_SELECTOR,"button[name='login']")
     SIGN_OUT_BUTTON = (By.XPATH,"//*[text()='Sign Out']")
 
-    # def __init__(self,driver):    //commented after adding BasePage
-    #     self.driver = driver
-
     def open_login_page(self):
-        #self.driver.find_element(*self.LOGIN_LINK).click()
-        self.click(self.LOGIN_LINK)
+       logger.info("Opening Login form")
+       #self.driver.get(self.LOGIN_LINK)
+       self.click(self.LOGIN_LINK)
 
     def fill_email_field(self,email):
         #self.driver.find_element(*self.EMAIL_INPUT).clear()
@@ -31,17 +29,16 @@ class LoginPage(BasePage):
         self.fill(self.PASSWORD_INPUT, password)
 
     def click_on_login_button(self):
-        self.click(*self.BUTTON_LOGIN)
+    # self.driver.find_element(*self.BUTTON_LOGIN).click()
+        self.click(self.BUTTON_LOGIN)
 
-    # def is_sign_out_displayed(self):
-    #     return self.driver.find_element(*self.SIGN_OUT_BUTTON).is_displayed()
+    #def is_sign_out_displayed(self):
+       #return self.driver.find_element(*self.SIGN_OUT_BUTTON).is_displayed()
 
     def is_sign_out_displayed(self):
         try:
-            WebDriverWait(self.driver, timeout=20).until(
-                expected_conditions.visibility_of_element_located(self.SIGN_OUT_BUTTON)
-            )
+            WebDriverWait(self.driver, timeout=10).until(
+                expected_conditions.visibility_of_element_located(self.SIGN_OUT_BUTTON))
             return True
         except TimeoutException:
             return False
-
