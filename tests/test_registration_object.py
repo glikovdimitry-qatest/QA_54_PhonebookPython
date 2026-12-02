@@ -1,12 +1,10 @@
 import uuid
-
 import logging
 
 from models.user import User
-from pages.add_contact_page import logger
 from pages.registration_page import RegistrationPage
 
-logging = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
 def test_registration_success(driver):
     registration_page = RegistrationPage(driver)
@@ -14,8 +12,9 @@ def test_registration_success(driver):
     random_suffix = uuid.uuid4().hex[:8]
     user = User(
         f"kristina_test{random_suffix}@gmail.com",
-        "Aa1234567!")
-    logging.info("Testing successful registration")
+        "Aa1234567!"
+    )
+    logger.info("Testing successful registration")
     registration_page.open_registration_page()
     registration_page.fill_email_field(user.username)
     registration_page.fill_password_field(user.password)
@@ -38,8 +37,6 @@ def test_registration_with_wrong_email(driver):
 
     assert "Wrong email or password format" in registration_page.get_alert_text()
     registration_page.accept_alert()
-
-
 
 def test_registration_with_wrong_password(driver):
     registration_page = RegistrationPage(driver)
